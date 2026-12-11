@@ -1,7 +1,46 @@
 {
   "version": 1,
-  "generated_at": "2026-12-11T05:04:37.405Z",
+  "generated_at": "2026-12-11T05:43:51.606Z",
   "entries": [
+    {
+      "path": "ai-agents/bunqueue-agent-task-queue.md",
+      "title": "bunqueue：为 AI Agent 提供持久化任务队列与工作流",
+      "date": "2026-12-11",
+      "summary": "bunqueue 是面向 Bun 的任务队列与工作流引擎。本文拆解 Agent 任务的投递、租约、重试、死信、人工审批、MCP 和模型限流，并给出 SQLite 队列和跨进程恢复审批的可运行示例。",
+      "status": "published",
+      "tags": [
+        "ai-agents",
+        "task-queue",
+        "durable-execution",
+        "bun",
+        "mcp"
+      ],
+      "keywords": [
+        "bunqueue",
+        "agent task queue",
+        "job queue",
+        "Agent 任务队列",
+        "SQLite WAL",
+        "PostgreSQL multi-broker",
+        "workflow engine",
+        "saga",
+        "DLQ",
+        "idempotency",
+        "human approval",
+        "token rate limiting"
+      ],
+      "applies_to": [
+        "将 Agent 的耗时工作移出 HTTP 请求并后台执行",
+        "为模型调用和工具执行配置限流、重试、进度与死信处理",
+        "让多步 Agent 在进程重启后恢复并等待人工审批",
+        "为 Agent 开放受控的 MCP 任务调度和观察入口"
+      ],
+      "related": [
+        "ai-agents/loop-engineering.md",
+        "ai-agents/kubernetes-agent-substrate.md",
+        "ai-agents/needle-local-tool-calling.md"
+      ]
+    },
     {
       "path": "ai-agents/cactus-edge-ai-runtime.md",
       "title": "Cactus：移动与可穿戴设备的混合边缘 AI 推理栈",
@@ -65,6 +104,84 @@
         "评估 microVM、内容哈希、解释器降权和受控网络出口的组合方案"
       ],
       "related": []
+    },
+    {
+      "path": "ai-agents/json-render-generative-ui.md",
+      "title": "json-render：用组件目录与流式 JSON 生成交互式 AI UI",
+      "date": "2026-12-11",
+      "summary": "Vercel Labs 的 json-render 将模型输出编译成声明式 UI Spec，由宿主应用提供组件、状态和动作实现。本文拆解 Catalog、Registry、SpecStream 和安全边界，并给出 React 与 AI SDK 接入示例。",
+      "status": "published",
+      "tags": [
+        "ai-agents",
+        "generative-ui",
+        "react",
+        "streaming",
+        "schema-driven-ui"
+      ],
+      "keywords": [
+        "json-render",
+        "JSON Render",
+        "Generative UI",
+        "生成式界面",
+        "AI UI 生成",
+        "SpecStream",
+        "JSONL",
+        "JSON Patch",
+        "Catalog / Registry / Spec",
+        "Vercel AI SDK",
+        "useUIStream"
+      ],
+      "applies_to": [
+        "为 AI 助手生成内嵌卡片、表格和图表",
+        "按用户意图组织仪表盘、筛选器和动态表单",
+        "复用现有设计系统并控制模型可调用的界面动作"
+      ],
+      "related": [
+        "ai-agents/needle-local-tool-calling.md",
+        "design-principles/separation-of-concerns.md"
+      ]
+    },
+    {
+      "path": "ai-agents/kern-rootless-container-sandbox.md",
+      "title": "kern：无守护进程的 rootless 容器运行时与 Agent 沙箱",
+      "date": "2026-12-11",
+      "summary": "kern 用单个 Rust 静态二进制运行 OCI 容器，并为 Agent 提供一次性代码执行、持久会话和 Chromium 沙箱。本文拆解 Linux 隔离、网络与资源默认值、SDK/MCP、Docker 兼容范围及多租户选型边界。",
+      "status": "published",
+      "tags": [
+        "ai-agents",
+        "containers",
+        "rootless",
+        "sandboxing",
+        "rust",
+        "mcp"
+      ],
+      "keywords": [
+        "getkern",
+        "kern-sandbox",
+        "kern-mcp",
+        "kern browser",
+        "Agent 代码执行",
+        "无守护进程",
+        "rootless container runtime",
+        "OCI image",
+        "Docker Compose",
+        "seccomp",
+        "cgroup v2",
+        "egress allowlist",
+        "Chromium CDP"
+      ],
+      "applies_to": [
+        "在本地或 CI 中隔离运行构建步骤、生成代码和工具调用",
+        "为 Agent 选择一次性容器、可持续会话或受控浏览器",
+        "评估从 Docker Compose 和 Testcontainers 迁移到无守护进程运行时",
+        "核验容器的网络、挂载、凭据和资源上限"
+      ],
+      "related": [
+        "ai-agents/nono-kernel-agent-sandbox.md",
+        "ai-agents/smolvm-portable-microvm.md",
+        "ai-agents/celln-tool-leasing-isolation.md",
+        "ai-agents/kubernetes-agent-substrate.md"
+      ]
     },
     {
       "path": "ai-agents/kubernetes-agent-substrate.md",
@@ -572,8 +689,11 @@
   ],
   "tree": {
     "ai-agents": [
+      "bunqueue-agent-task-queue.md",
       "cactus-edge-ai-runtime.md",
       "celln-tool-leasing-isolation.md",
+      "json-render-generative-ui.md",
+      "kern-rootless-container-sandbox.md",
       "kubernetes-agent-substrate.md",
       "loop-engineering.md",
       "needle-local-tool-calling.md",
