@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-08-24T19:14:10.878Z",
+  "generated_at": "2026-12-11T05:04:37.405Z",
   "entries": [
     {
       "path": "ai-agents/cactus-edge-ai-runtime.md",
@@ -65,6 +65,47 @@
         "评估 microVM、内容哈希、解释器降权和受控网络出口的组合方案"
       ],
       "related": []
+    },
+    {
+      "path": "ai-agents/kubernetes-agent-substrate.md",
+      "title": "在 Kubernetes 上运行 AI Agent，一个 Pod 还缺什么",
+      "date": "2026-12-11",
+      "summary": "以一次编程 Agent 的会话为例，拆解 Kubernetes、Agent Substrate、kagent 和 agentgateway 如何分担计算调度、会话恢复、代码隔离、网络控制和用户授权。",
+      "status": "published",
+      "tags": [
+        "ai-agents",
+        "kubernetes",
+        "sandbox",
+        "workload-identity",
+        "egress"
+      ],
+      "keywords": [
+        "Agent Substrate",
+        "kagent",
+        "agentgateway",
+        "Actor",
+        "ActorTemplate",
+        "WorkerPool",
+        "session lifecycle",
+        "temporal multiplexing",
+        "snapshot restore",
+        "gVisor",
+        "microVM",
+        "EgressPolicy",
+        "SPIFFE",
+        "OAuth 2.0 Token Exchange",
+        "委托授权"
+      ],
+      "applies_to": [
+        "在 Kubernetes 上托管需要等待人工审批和跨 Worker 恢复的编程 Agent",
+        "为能执行脚本并访问外部 API 的多租户 Agent 设计隔离、出站控制和用户授权",
+        "比较按任务创建 Job 或沙箱与复用常驻 Worker 池的资源成本和恢复时延"
+      ],
+      "related": [
+        "ai-agents/nono-kernel-agent-sandbox.md",
+        "ai-agents/smolvm-portable-microvm.md",
+        "ai-agents/scion-multi-agent-orchestration.md"
+      ]
     },
     {
       "path": "ai-agents/loop-engineering.md",
@@ -533,6 +574,7 @@
     "ai-agents": [
       "cactus-edge-ai-runtime.md",
       "celln-tool-leasing-isolation.md",
+      "kubernetes-agent-substrate.md",
       "loop-engineering.md",
       "needle-local-tool-calling.md",
       "nono-kernel-agent-sandbox.md",
